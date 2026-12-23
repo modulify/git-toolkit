@@ -1,7 +1,5 @@
 yarnPath: .yarn/releases/yarn-4.15.0.cjs
 
-# The release tooling depends on the published git-toolkit package.
-enableTransparentWorkspaces: false
 compressionLevel: mixed
 
 logFilters:

@@ -466,82 +466,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@modulify/conventional-bump@npm:^0.1.3":
-  version: 0.1.3
-  resolution: "@modulify/conventional-bump@npm:0.1.3"
-  dependencies:
-    "@modulify/conventional-git": "npm:^0.1.3"
-    semver: "npm:^7.7.4"
-  peerDependencies:
-    "@types/node": ">=20"
-    "@types/semver": ^7.7.1
-  peerDependenciesMeta:
-    "@types/node":
-      optional: true
-    "@types/semver":
-      optional: true
-  checksum: 10/f99ef6bbe5b6bf15ca4d3271fcb32c0a679dcf5a0e6f799cac47f22f24e46508c98cec974d74cd61bdf3b93a5396af3377eadd39daf0bc2992c0407c443a848f
-  languageName: node
-  linkType: hard
-
-"@modulify/conventional-changelog@npm:^0.1.3":
-  version: 0.1.3
-  resolution: "@modulify/conventional-changelog@npm:0.1.3"
-  dependencies:
-    "@modulify/conventional-bump": "npm:^0.1.3"
-    "@modulify/conventional-git": "npm:^0.1.3"
-    "@types/nunjucks": "npm:^3.2.6"
-    nunjucks: "npm:^3.2.4"
-  peerDependencies:
-    "@types/node": ">=20"
-  peerDependenciesMeta:
-    "@types/node":
-      optional: true
-  checksum: 10/f97d67e31d778720d5058402c107c767ec2eb35ea512acb71b8e24ff9c8578465dbe30736875596202cd07838ae01bf5879365022b03454ea7f77d2abbbfd865
-  languageName: node
-  linkType: hard
-
-"@modulify/conventional-git@npm:^0.1.3":
-  version: 0.1.3
-  resolution: "@modulify/conventional-git@npm:0.1.3"
-  dependencies:
-    "@modulify/git-toolkit": "npm:^0.0.3"
-    semver: "npm:^7.7.4"
-  peerDependencies:
-    "@types/node": ">=20"
-  peerDependenciesMeta:
-    "@types/node":
-      optional: true
-  checksum: 10/3d9b12b95f8a50535f7f273bf9ef9a4ad8262dd941ea20f67e83904479c8d1feb528d09340d4e1ef7c1453279916399ceb2f1a6963b348bfb36b95ec64425cc5
-  languageName: node
-  linkType: hard
-
-"@modulify/git-toolkit@npm:^0.0.3":
-  version: 0.0.3
-  resolution: "@modulify/git-toolkit@npm:0.0.3"
-  peerDependencies:
-    "@types/node": ">=20"
-  peerDependenciesMeta:
-    "@types/node":
-      optional: true
-  checksum: 10/804ec06d8daa9719bbc11a8f0dcdda3e11324ccda030c133b11f86d0e7695b39f79fd413f21bd4c5633557a4ffeba9e2dc174bca95b83378266e917dd75c2bfa
-  languageName: node
-  linkType: hard
-
 "@modulify/git-toolkit@workspace:.":
   version: 0.0.0-use.local
   resolution: "@modulify/git-toolkit@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
-    "@modulify/conventional-bump": "npm:^0.1.3"
-    "@modulify/conventional-changelog": "npm:^0.1.3"
-    "@modulify/conventional-git": "npm:^0.1.3"
     "@types/node": "npm:^20.19.43"
     "@vitest/coverage-istanbul": "npm:^4.1.12"
     "@vitest/ui": "npm:^4.1.12"
     eslint: "npm:^10.17.0"
     globals: "npm:^17.15.1"
-    semver: "npm:^7.8.6"
     tslib: "npm:^2.9.1"
     typescript: "npm:~6.0.3"
     typescript-eslint: "npm:^8.77.0"
@@ -898,13 +832,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/nunjucks@npm:^3.2.6":
-  version: 3.2.7
-  resolution: "@types/nunjucks@npm:3.2.7"
-  checksum: 10/010881bf5bfc7b2e7078704d4ab6f11cd637340ac597dadc6438c6eb6fe6cc5f2240aefa375d55944b6c89b2102c848348a41af2ad70228b3772ca5f4ae04a25
-  languageName: node
-  linkType: hard
-
 "@typescript-eslint/eslint-plugin@npm:8.77.0":
   version: 8.77.0
   resolution: "@typescript-eslint/eslint-plugin@npm:8.77.0"
@@ -1193,13 +1120,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"a-sync-waterfall@npm:^1.0.0":
-  version: 1.0.1
-  resolution: "a-sync-waterfall@npm:1.0.1"
-  checksum: 10/6069080aff936c88fc32f798cc172a8b541e35b993dc5d2e43b74b6f37c522744eec107e1d475d2c624825c6cb7d2ec9ec020dbe4520578afcae74f11902daa2
-  languageName: node
-  linkType: hard
-
 "acorn-jsx@npm:^5.3.2":
   version: 5.3.2
   resolution: "acorn-jsx@npm:5.3.2"
@@ -1227,13 +1147,6 @@ __metadata:
     json-schema-traverse: "npm:^0.4.1"
     uri-js: "npm:^4.2.2"
   checksum: 10/0916dda09c152fb5857bc1cc7ce61718e9cec5b7faeff44a74f5e324eed8a556e1a84856724ea322a067b436ecad9f74ac8295fd395449788cca52f0c25bd5fb
-  languageName: node
-  linkType: hard
-
-"asap@npm:^2.0.3":
-  version: 2.0.6
-  resolution: "asap@npm:2.0.6"
-  checksum: 10/b244c0458c571945e4b3be0b14eb001bea5596f9868cc50cc711dc03d58a7e953517d3f0dad81ccde3ff37d1f074701fa76a6f07d41aaa992d7204a37b915dda
   languageName: node
   linkType: hard
 
@@ -1308,13 +1221,6 @@ __metadata:
   version: 6.2.2
   resolution: "chai@npm:6.2.2"
   checksum: 10/13cda42cc40aa46da04a41cf7e5c61df6b6ae0b4e8a8c8b40e04d6947e4d7951377ea8c14f9fa7fe5aaa9e8bd9ba414f11288dc958d4cee6f5221b9436f2778f
-  languageName: node
-  linkType: hard
-
-"commander@npm:^5.1.0":
-  version: 5.1.0
-  resolution: "commander@npm:5.1.0"
-  checksum: 10/3e2ef5c003c5179250161e42ce6d48e0e69a54af970c65b7f985c70095240c260fd647453efd4c2c5a31b30ce468f373dc70f769c2f54a2c014abc4792aaca28
   languageName: node
   linkType: hard
 
@@ -2241,24 +2147,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nunjucks@npm:^3.2.4":
-  version: 3.2.4
-  resolution: "nunjucks@npm:3.2.4"
-  dependencies:
-    a-sync-waterfall: "npm:^1.0.0"
-    asap: "npm:^2.0.3"
-    commander: "npm:^5.1.0"
-  peerDependencies:
-    chokidar: ^3.3.0
-  peerDependenciesMeta:
-    chokidar:
-      optional: true
-  bin:
-    nunjucks-precompile: bin/precompile
-  checksum: 10/8decb8bb762501aa1a44366acff50ab9d4ff9e57034455e62056b4ac117da40140e1f34f2270c38884f1a5b84b7d97c4afcb2e8c789ddd09f4dcfe71ce7b56bf
-  languageName: node
-  linkType: hard
-
 "obug@npm:^2.1.1":
   version: 2.1.1
   resolution: "obug@npm:2.1.1"
@@ -2538,7 +2426,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"semver@npm:^7.5.3, semver@npm:^7.7.3, semver@npm:^7.7.4, semver@npm:^7.8.6":
+"semver@npm:^7.5.3, semver@npm:^7.7.3":
   version: 7.8.6
   resolution: "semver@npm:7.8.6"
   bin:
