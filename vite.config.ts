@@ -17,17 +17,14 @@ export default defineConfig({
   build: {
     lib: {
       name: '@modulify/git-toolkit',
-      formats: ['es', 'cjs'],
+      formats: ['es'],
       entry: {
         'index': resolve(import.meta.dirname, './src/index.ts'),
         'git': resolve(import.meta.dirname, './src/git.ts'),
         'shell': resolve(import.meta.dirname, './src/shell.ts'),
         'stream': resolve(import.meta.dirname, './src/stream.ts'),
       },
-      fileName: (format, name) => `${name}.${{
-        es: 'mjs',
-        cjs: 'cjs',
-      }[format as 'es' | 'cjs']}`,
+      fileName: (_format, name) => `${name}.mjs`,
     },
     minify: false,
     rollupOptions: {
@@ -35,7 +32,6 @@ export default defineConfig({
         /node:[a-zA-Z]*/,
       ],
       output: {
-        exports: 'named',
         dir: join(import.meta.dirname, '/dist'),
       },
     },
