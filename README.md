@@ -2,9 +2,11 @@
 
 Git command runner & client for interacting with git repositories.
 
-[![npm version](https://img.shields.io/npm/v/@modulify/git-toolkit.svg)](https://www.npmjs.com/package/@modulify/git-toolkit)
-[![Tests Status](https://github.com/modulify/git-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/modulify/git-toolkit/actions)
+[![npm version](https://img.shields.io/npm/v/%40modulify%2Fgit-toolkit?label=npm)](https://www.npmjs.com/package/@modulify/git-toolkit)
 [![codecov](https://codecov.io/gh/modulify/git-toolkit/branch/main/graph/badge.svg)](https://codecov.io/gh/modulify/git-toolkit)
+[![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/en/download)
+[![ESM only](https://img.shields.io/badge/Modules-ESM%20only-3178c6)](https://nodejs.org/api/esm.html)
+[![Tests Status](https://github.com/modulify/git-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/modulify/git-toolkit/actions/workflows/tests.yml)
 
 ## Description
 
