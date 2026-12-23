@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0
+
+### ⚠ BREAKING CHANGE* Migrated the package to ESM and Node.js 22
+* The package requires Node.js 22 or later. Use ESM import or dynamic import() to load it.
+
+
+### Bug Fixes
+
+* Corrected public TypeScript exports ([119f985](https://github.com/modulify/git-toolkit/commit/119f98592d66b8106bffd37f8bdbe9ea0fb1e6ad))
+
 ## 0.0.3
 
 ### Bug Fixes
