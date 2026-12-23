@@ -49,6 +49,20 @@ for (const [subpath, exports] of Object.entries(entries)) {
 `)
   execFileSync(process.execPath, [consumerScript], { cwd: consumerRoot, stdio: 'inherit' })
   console.log('Packed ESM and CommonJS entry points passed.')
+
+  const consumerTypes = join(consumerRoot, 'consumer.mts')
+  await writeFile(consumerTypes, `
+export type { GitLogOptions } from '${archive.name}/types/git'
+export type { GitLogOptions as ExplicitGitLogOptions } from '${archive.name}/types/git.d.ts'
+export type { AsyncStream } from '${archive.name}/stream'
+`)
+  for (const [module, resolution] of [['ESNext', 'Bundler'], ['NodeNext', 'NodeNext']]) {
+    execFileSync('yarn', [
+      'tsc', '--ignoreConfig', '--strict', '--noEmit', '--skipLibCheck',
+      '--module', module, '--moduleResolution', resolution, consumerTypes,
+    ], { cwd: projectRoot, stdio: 'inherit' })
+  }
+  console.log('Packed TypeScript entry points passed with Bundler and NodeNext resolution.')
 } finally {
   await rm(consumerRoot, { recursive: true, force: true })
 }

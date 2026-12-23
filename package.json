@@ -24,7 +24,12 @@
       "default": "./dist/*.mjs"
     },
     "./dist/*": "./dist/*",
-    "./types/*": "./types/*"
+    "./types/*.d.ts": {
+      "types": "./types/*.d.ts"
+    },
+    "./types/*": {
+      "types": "./types/*.d.ts"
+    }
   },
   "files": [
     "dist",
