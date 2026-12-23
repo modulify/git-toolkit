@@ -471,7 +471,7 @@ __metadata:
   resolution: "@modulify/git-toolkit@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
-    "@types/node": "npm:^20.19.43"
+    "@types/node": "npm:^22.20.8"
     "@vitest/coverage-istanbul": "npm:^4.1.12"
     "@vitest/ui": "npm:^4.1.12"
     eslint: "npm:^10.17.0"
@@ -483,7 +483,7 @@ __metadata:
     vite: "npm:^8.4.5"
     vitest: "npm:^4.1.12"
   peerDependencies:
-    "@types/node": ">=20"
+    "@types/node": ">=22"
   peerDependenciesMeta:
     "@types/node":
       optional: true
@@ -823,12 +823,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^20.19.43":
-  version: 20.19.43
-  resolution: "@types/node@npm:20.19.43"
+"@types/node@npm:^22.20.8":
+  version: 22.20.8
+  resolution: "@types/node@npm:22.20.8"
   dependencies:
     undici-types: "npm:~6.21.0"
-  checksum: 10/cb060ea17ef9f1fc9d47cfb00098175b25fc6f6bae3c08a89ec7ba1be3353445ccf8af62d88c591e6413c09713f7705a71684a27ef01d2bccac4be96b00cacac
+  checksum: 10/14145a7ba5fc440d851ea0a25f4608a82a2e090625753a361273a24354d58a795c752b4acc8329aaedc107daf571fa07467dad5026c114b389edb7f87aa91682
   languageName: node
   linkType: hard
 

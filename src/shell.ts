@@ -1,7 +1,7 @@
-import type { Arg } from '~types/arg'
+import type { Arg } from '../types/arg.js'
 import type { SpawnOptionsWithoutStdio } from 'node:child_process'
 
-import { TextStream } from '@/stream'
+import { TextStream } from './stream.js'
 
 import { spawn } from 'node:child_process'
 

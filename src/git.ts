@@ -1,17 +1,17 @@
-import type { Arg } from '~types/arg'
+import type { Arg } from '../types/arg.js'
 
 import type {
   GitCommitOptions,
   GitLogOptions,
   GitRevParseOptions,
   GitTagOptions,
-} from '~types/git'
+} from '../types/git.js'
 
-import { AsyncStream } from '@/stream'
+import { AsyncStream } from './stream.js'
 import {
   Runner,
   type RunnerOptions,
-} from './shell'
+} from './shell.js'
 
 const orders = ['author-date', 'date', 'topo']
 const decorations = ['short', 'full', 'auto', 'no']

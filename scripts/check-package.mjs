@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { access, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -12,6 +13,7 @@ try {
     'pack', '--ignore-scripts', '--pack-destination', consumerRoot, '--cache', cache, '--json',
   ], { cwd: projectRoot, encoding: 'utf8' })
   const [archive] = JSON.parse(output)
+  assert.ok(archive.files.every(({ path }) => !path.endsWith('.cjs')), 'The package must contain ESM only.')
   await writeFile(join(consumerRoot, 'package.json'), '{"private":true}\n')
   execFileSync('npm', [
     'install', '--offline', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund',
@@ -40,25 +42,31 @@ const entries = {
 for (const [subpath, exports] of Object.entries(entries)) {
   const id = ${JSON.stringify(archive.name)} + subpath
   const esm = await import(id)
-  const cjs = require(id)
+  assert.throws(() => require(id), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
   for (const name of exports) {
     assert.equal(typeof esm[name], 'function', id + ' ESM ' + name)
-    assert.equal(typeof cjs[name], 'function', id + ' CommonJS ' + name)
   }
 }
 `)
-  execFileSync(process.execPath, [consumerScript], { cwd: consumerRoot, stdio: 'inherit' })
-  console.log('Packed ESM and CommonJS entry points passed.')
+  execFileSync(process.execPath, [consumerScript], {
+    cwd: consumerRoot,
+    env: { ...process.env, NODE_OPTIONS: '' },
+    stdio: 'inherit',
+  })
+  console.log('Packed ESM entry points passed.')
 
   const consumerTypes = join(consumerRoot, 'consumer.mts')
   await writeFile(consumerTypes, `
+export { GitClient } from '${archive.name}'
+export { GitCommander } from '${archive.name}/git'
+export { Runner } from '${archive.name}/shell'
+export { AsyncStream } from '${archive.name}/stream'
 export type { GitLogOptions } from '${archive.name}/types/git'
 export type { GitLogOptions as ExplicitGitLogOptions } from '${archive.name}/types/git.d.ts'
-export type { AsyncStream } from '${archive.name}/stream'
 `)
   for (const [module, resolution] of [['ESNext', 'Bundler'], ['NodeNext', 'NodeNext']]) {
     execFileSync('yarn', [
-      'tsc', '--ignoreConfig', '--strict', '--noEmit', '--skipLibCheck',
+      'tsc', '--ignoreConfig', '--strict', '--noEmit', '--types', 'node',
       '--module', module, '--moduleResolution', resolution, consumerTypes,
     ], { cwd: projectRoot, stdio: 'inherit' })
   }

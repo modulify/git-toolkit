@@ -40,7 +40,7 @@ dependency updates, and commit workflow.
 - The project uses Yarn Berry with Plug'n'Play.
 
 ## Local Environment Prerequisites
-- Node.js version is `>=20.0.0` (see `engines` in `package.json`).
+- The package requires Node.js `>=22.0.0` (see `engines` in `package.json`). Use a current Node.js 22 or 24 release for development.
 - Yarn version is `4.15.0` (see `packageManager` in `package.json` and
   `yarnPath` in `.yarnrc*.yml`).
 - Local `.yarnrc.yml` is generated from `.yarnrc.dist.yml` using:

@@ -25,7 +25,7 @@ npm install @modulify/git-toolkit
 
 ## Requirements
 
-- **Node.js**: `>=20.0.0`
+Requires Node.js 22 or later. The package is distributed as ESM.
 
 ## Usage
 
