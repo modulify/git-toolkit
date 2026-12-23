@@ -31,6 +31,12 @@ actionlint: .env ## Runs actionlint for GitHub Actions workflows
 	$(TARGET_HEADER)
 	docker compose run --rm actionlint
 
+.PHONY: release
+release: .yarnrc.yml ## Bumps version and creates a local release commit and tag
+	$(TARGET_HEADER)
+	$(YARN) install --immutable
+	$(YARN) release $(if $(as),--release-as $(as))
+
 .PHONY: test
 test: pnp ## Runs autotests with coverage
 	$(TARGET_HEADER)

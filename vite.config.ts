@@ -10,7 +10,7 @@ import {
 export default defineConfig({
   resolve: {
     alias: {
-      '@': resolve(__dirname, './src'),
+      '@': resolve(import.meta.dirname, './src'),
     },
   },
 
@@ -19,10 +19,10 @@ export default defineConfig({
       name: '@modulify/git-toolkit',
       formats: ['es', 'cjs'],
       entry: {
-        'index': resolve(__dirname, './src/index.ts'),
-        'git': resolve(__dirname, './src/git.ts'),
-        'shell': resolve(__dirname, './src/shell.ts'),
-        'stream': resolve(__dirname, './src/stream.ts'),
+        'index': resolve(import.meta.dirname, './src/index.ts'),
+        'git': resolve(import.meta.dirname, './src/git.ts'),
+        'shell': resolve(import.meta.dirname, './src/shell.ts'),
+        'stream': resolve(import.meta.dirname, './src/stream.ts'),
       },
       fileName: (format, name) => `${name}.${{
         es: 'mjs',
@@ -36,7 +36,7 @@ export default defineConfig({
       ],
       output: {
         exports: 'named',
-        dir: join(__dirname, '/dist'),
+        dir: join(import.meta.dirname, '/dist'),
       },
     },
   },
