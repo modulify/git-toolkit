@@ -10,6 +10,9 @@ export default defineConfig({
     },
   },
   test: {
+    reporters: process.env.VITEST_HTML_REPORT === '1'
+      ? [['html', { outputDir: './reports/html' }]]
+      : undefined,
     coverage: {
       provider: 'istanbul',
       include: ['src/**'],

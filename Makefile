@@ -35,7 +35,12 @@ actionlint: .env ## Runs actionlint for GitHub Actions workflows
 test: pnp ## Runs autotests with coverage
 	$(TARGET_HEADER)
 ifeq ($(report),html)
-	$(YARN) test --reporter=html --outputFile.html=./reports/html/report.html
+	@status=0; \
+	VITEST_HTML_REPORT=1 $(YARN) test || status=$$?; \
+	if [ "$$status" -eq 0 ] || [ -f ./reports/html/index.html ]; then \
+		mv -f ./reports/html/index.html ./reports/html/report.html || exit $$?; \
+	fi; \
+	exit "$$status"
 else
 	$(YARN) test
 endif
