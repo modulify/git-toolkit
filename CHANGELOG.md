@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+### Bug Fixes
+
+* Patched vulnerable development dependencies ([4137412](https://github.com/modulify/git-toolkit/commit/4137412735f154a045956211c410ff729d9dd954))
+
 ## 0.1.0
 
 ### ⚠ BREAKING CHANGE* Migrated the package to ESM and Node.js 22
