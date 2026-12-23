@@ -14,7 +14,7 @@ on:
           - minor
           - major
       prerelease:
-        description: Prerelease type
+        description: Prerelease channel
         required: true
         default: none
         type: choice
@@ -23,20 +23,28 @@ on:
           - alpha
           - beta
           - rc
+      npm_tag:
+        description: npm dist-tag (auto selects latest or the prerelease channel)
+        required: true
+        default: auto
+        type: string
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
   cancel-in-progress: false
 
 jobs:
   release:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    environment: npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      npm_tag: ${{ steps.validate.outputs.npm_tag }}
 
     steps:
       - name: Checkout
@@ -44,75 +52,168 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Ensure stable release is running from main
-        if: ${{ inputs.prerelease == 'none' }}
-        shell: bash
-        run: |
-          if [ "$GITHUB_REF_NAME" != "main" ]; then
-            echo "Stable release is allowed only from main. Current ref: $GITHUB_REF_NAME"
-            exit 1
-          fi
-
-      - name: Setup Node.js for release
+      - name: Setup Node.js
         uses: ./.github/actions/setup-node
         with:
-          node-version: 24
+          node-version: 24.x
+
+      - name: Install dependencies
+        uses: ./.github/actions/install-dependencies
+        with:
+          node-version: 24.x
+          cache: 'false'
+
+      - name: Validate release branch and npm tag
+        id: validate
+        env:
+          NPM_TAG: ${{ inputs.npm_tag }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" != branch ]; then
+            echo "Release must run from a branch."
+            exit 1
+          fi
+          if [ "$PRERELEASE" = none ] && [ "$GITHUB_REF_NAME" != main ]; then
+            echo "Stable releases must run from main."
+            exit 1
+          fi
+          if [ "$NPM_TAG" = auto ]; then
+            if [ "$PRERELEASE" = none ]; then
+              NPM_TAG=latest
+            else
+              NPM_TAG="$PRERELEASE"
+            fi
+          fi
+          if [[ ! "$NPM_TAG" =~ ^[a-z][a-z0-9._-]*$ ]]; then
+            echo "Invalid npm dist-tag: $NPM_TAG"
+            exit 1
+          fi
+          NPM_TAG_RANGE=$(yarn node -p 'require("semver").validRange(process.argv[1]) ?? ""' "$NPM_TAG")
+          if [ -n "$NPM_TAG_RANGE" ]; then
+            echo "npm dist-tag cannot be a SemVer range: $NPM_TAG"
+            exit 1
+          fi
+          if [ "$PRERELEASE" != none ] && [ "$NPM_TAG" = latest ]; then
+            echo "Prereleases cannot be published to latest."
+            exit 1
+          fi
+          echo "npm_tag=$NPM_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Configure git user
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run release checks
+        run: |
+          yarn eslint
+          yarn typecheck
+          yarn test
+          yarn test:package
+
+      - name: Create release commit and tag
+        id: version
+        env:
+          RELEASE_TYPE: ${{ inputs.release }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          PREVIOUS_VERSION=$(node -p "require('./package.json').version")
+          CMD=(yarn release)
+          if [ "$RELEASE_TYPE" != auto ]; then
+            CMD+=(--release-as "$RELEASE_TYPE")
+          fi
+          if [ "$PRERELEASE" != none ]; then
+            CMD+=(--prerelease "$PRERELEASE")
+          fi
+          "${CMD[@]}"
+
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$VERSION" = "$PREVIOUS_VERSION" ]; then
+            echo "No new release was created."
+            exit 1
+          fi
+          TAG="v$VERSION"
+          test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$(git rev-parse HEAD)"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Push release commit and tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: git push --atomic origin "HEAD:$GITHUB_REF_NAME" "refs/tags/$TAG"
+
+  publish:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ needs.release.outputs.tag }}
+          persist-credentials: false
+
+      - name: Setup Node.js for publication
+        uses: ./.github/actions/setup-node
+        with:
+          node-version: 24.x
           registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
         uses: ./.github/actions/install-dependencies
         with:
-          node-version: 24
+          node-version: 24.x
           cache: 'false'
 
-      - name: Configure git user
-        shell: bash
+      - name: Verify npm supports trusted publishing
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node -e "const [major, minor, patch] = process.argv[1].split('.').map(Number); if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) process.exit(1)" "$(npm --version)"
 
-      - name: Run eslint
-        run: yarn eslint
+      - name: Check released package
+        run: |
+          yarn eslint
+          yarn typecheck
+          yarn test
+          yarn test:package
 
-      - name: Run release tests
-        uses: ./.github/actions/test
-        with:
-          upload-coverage: 'false'
+      - name: Check published version
+        id: published
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          npm view "$NAME" versions --json > "$RUNNER_TEMP/published-versions.json"
+          PUBLISHED=$(node -e "const fs = require('node:fs'); const versions = JSON.parse(fs.readFileSync(process.argv[1], 'utf8')); console.log([].concat(versions).includes(process.argv[2]))" "$RUNNER_TEMP/published-versions.json" "$VERSION")
+          echo "published=$PUBLISHED" >> "$GITHUB_OUTPUT"
 
-      - name: Run conventional release
+      - name: Publish to npm with trusted publishing
+        if: steps.published.outputs.published == 'false'
         env:
-          RELEASE_TYPE: ${{ inputs.release }}
+          NPM_TAG: ${{ needs.release.outputs.npm_tag }}
+        run: |
+          unset NODE_AUTH_TOKEN NPM_TOKEN
+          npm publish --access public --tag "$NPM_TAG"
+
+  github-release:
+    needs: [release, publish]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
           PRERELEASE: ${{ inputs.prerelease }}
-        shell: bash
         run: |
-          args=(--verbose --tags)
-
-          if [ "$RELEASE_TYPE" != "auto" ]; then
-            args+=(--release-as "$RELEASE_TYPE")
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            exit 0
           fi
-
-          if [ "$PRERELEASE" != "none" ]; then
-            args+=(--prerelease "$PRERELEASE")
+          CMD=(gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "$TAG")
+          if [ "$PRERELEASE" != none ]; then
+            CMD+=(--prerelease --latest=false)
           fi
-
-          npx --yes --package @modulify/conventional-release@0.1.2 conventional-release "${args[@]}"
-
-      - name: Build package
-        run: yarn build
-
-      - name: Push release commit and tags
-        shell: bash
-        run: git push origin "HEAD:${GITHUB_REF_NAME}" --follow-tags
-
-      - name: Publish package to npm
-        shell: bash
-        run: |
-          version=$(node -p "require('./package.json').version")
-          tag=latest
-
-          if [[ "$version" == *-* ]]; then
-            tag="${version#*-}"
-            tag="${tag%%.*}"
-          fi
-
-          npm publish --access public --tag "$tag"
+          "${CMD[@]}"
