@@ -21,7 +21,7 @@ try {
   const installedPackage = join(consumerRoot, 'node_modules', archive.name)
   await Promise.all([
     'dist/index.d.ts', 'dist/git.d.ts', 'dist/shell.d.ts', 'dist/stream.d.ts',
-    'types/arg.d.ts', 'types/git.d.ts', 'CHANGELOG.md',
+    'types/arg.d.ts', 'types/git.d.ts',
   ].map(file => access(join(installedPackage, file))))
 
   const consumerScript = join(consumerRoot, 'consumer.mjs')

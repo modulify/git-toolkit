@@ -172,15 +172,3 @@ We expect all commits to follow repository conventions:
 For detailed local commit flow:
 
 * `.agents/skills/commit-workflow/SKILL.md`
-
-## Releases
-
-Use `yarn release:dry` to preview the version and changelog. To create a local
-release commit and tag from a clean worktree, run `make release`. To choose
-the version bump explicitly, pass `as=patch`, `as=minor`, or `as=major`.
-
-Run the **Release** workflow in GitHub Actions to publish. Stable releases
-run from `main`, and prereleases can run from another branch. By default,
-npm uses `latest` for a stable release and the selected channel (`alpha`,
-`beta`, or `rc`) for a prerelease. If publishing fails after the release tag
-is pushed, rerun the failed jobs in the same workflow run.
